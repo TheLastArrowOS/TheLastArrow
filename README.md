@@ -10,6 +10,7 @@ Governed YouTube production system for AI, technology, business, psychology, fut
 - PostgreSQL 15+ schema with pgvector support
 - Brand Guardian issue routing
 - Human approval and analytics contracts
+- Agent charters and anti-drift governance
 
 ## Development
 
