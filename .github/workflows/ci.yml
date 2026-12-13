@@ -1,0 +1,36 @@
+name: TheLastArrow CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg15
+        env:
+          POSTGRES_USER: thelastarrow
+          POSTGRES_PASSWORD: thelastarrow
+          POSTGRES_DB: thelastarrow
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd="pg_isready -U thelastarrow -d thelastarrow"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f schema.sql
+        env:
+          DATABASE_URL: postgresql://thelastarrow:thelastarrow@localhost:54329/thelastarrow
+      - run: python -m pytest -q
+        env:
+          DATABASE_URL: postgresql://thelastarrow:thelastarrow@localhost:54329/thelastarrow
