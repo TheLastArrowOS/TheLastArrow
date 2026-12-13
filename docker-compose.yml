@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg15
+    environment:
+      POSTGRES_USER: thelastarrow
+      POSTGRES_PASSWORD: thelastarrow
+      POSTGRES_DB: thelastarrow
+    ports:
+      - "54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U thelastarrow -d thelastarrow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
