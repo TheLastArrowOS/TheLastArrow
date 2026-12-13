@@ -1,0 +1,8 @@
+[project]
+name = "thelastarrow"
+version = "1.0.0"
+description = "TheLastArrow OS - governed YouTube production contracts"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7,<3",
+]
